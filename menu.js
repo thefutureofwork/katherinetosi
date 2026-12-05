@@ -1,5 +1,23 @@
 (function(){
   'use strict';
+  // Save Contact link in the footer of every page that loads this script
+  var footLinks = document.querySelector('footer .links, footer .footer-links');
+  if (footLinks && !footLinks.querySelector('a[href="katherine-tosi.vcf"]')) {
+    var save = document.createElement('a');
+    save.href = 'katherine-tosi.vcf';
+    save.setAttribute('download', '');
+    save.textContent = 'Save contact';
+    var first = footLinks.querySelector('a');
+    if (first && first.nextSibling) {
+      footLinks.insertBefore(save, first.nextSibling);
+    } else {
+      footLinks.appendChild(save);
+    }
+  }
+})();
+
+(function(){
+  'use strict';
   var rail = document.querySelector('.rail');
   var nav = rail && rail.querySelector('nav');
   if (!rail || !nav) return;
